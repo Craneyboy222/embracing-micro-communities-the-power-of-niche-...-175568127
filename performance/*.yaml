@@ -1,0 +1,33 @@
+load_balancer:
+  type: 'application'
+  instances: 2
+  auto_scaling:
+    min: 2
+    max: 10
+    cpu_threshold: 70%
+
+cdn:
+  provider: 'AWS CloudFront'
+  enabled: true
+  cache_control: 'max-age=31536000'
+
+monitoring:
+  service: 'AWS CloudWatch'
+  metrics:
+    - name: 'CPUUtilization'
+      threshold: 70
+    - name: 'MemoryUtilization'
+      threshold: 80
+
+performance_testing:
+  tool: 'Apache JMeter'
+  scenarios:
+    - name: 'User Registration Load Test'
+      users: 1000
+      ramp_up: 5m
+    - name: 'Community Browsing Load Test'
+      users: 5000
+      ramp_up: 10m
+    - name: 'Messaging Stress Test'
+      users: 1000
+      ramp_up: 3m

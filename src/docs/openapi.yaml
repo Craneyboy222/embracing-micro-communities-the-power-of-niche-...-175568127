@@ -1,0 +1,60 @@
+openapi: 3.0.0
+info:
+  title: Enterprise Application API
+  description: API documentation for the enterprise application
+  version: 1.0.0
+  contact:
+    name: Support Team
+    email: support@example.com
+servers:
+  - url: 'https://api.example.com'
+    description: Production server
+  - url: 'https://staging.api.example.com'
+    description: Staging server
+paths:
+  /api/users:
+    get:
+      summary: Retrieve a list of users
+      responses:
+        '200':
+          description: A list of users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+  /api/users/{id}:
+    get:
+      summary: Retrieve a user by ID
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: A user object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        email:
+          type: string
+        profile_data:
+          type: object

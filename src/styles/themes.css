@@ -1,0 +1,31 @@
+/* Theme styles */
+:root {
+  --primary-color: #1E40AF;
+  --secondary-color: #1E3A8A;
+  --accent-color: #F59E0B;
+  --background-color: #F3F4F6;
+  --text-color: #111827;
+}
+
+.dark-mode:root {
+  --primary-color: #1E293B;
+  --secondary-color: #334155;
+  --accent-color: #FBBF24;
+  --background-color: #1F2937;
+  --text-color: #F9FAFB;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.header {
+  background-color: var(--primary-color);
+  color: var(--text-color);
+}
+
+.footer {
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+}

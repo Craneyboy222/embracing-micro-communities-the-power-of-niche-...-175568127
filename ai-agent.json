@@ -1,0 +1,11 @@
+{
+  "aiFeatures": {
+    "recommendationEngine": true,
+    "sentimentAnalysis": true,
+    "chatbotSupport": true
+  },
+  "apiIntegration": {
+    "socialMedia": ["Facebook", "Twitter"],
+    "analytics": "GoogleAnalytics"
+  }
+}

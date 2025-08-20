@@ -1,0 +1,14 @@
+import { PlaywrightTestConfig } from '@playwright/test';
+
+const config: PlaywrightTestConfig = {
+  testDir: '__tests__/e2e',
+  retries: 2,
+  use: {
+    headless: true,
+    viewport: { width: 1280, height: 720 },
+    ignoreHTTPSErrors: true,
+  },
+  reporter: [['list'], ['junit', { outputFile: 'results.xml' }]],
+};
+
+export default config;

@@ -1,0 +1,1 @@
+/* This file is not needed based on the current specification. If there is a requirement for a Product model, it can be added here. */
